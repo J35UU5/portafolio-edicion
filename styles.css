@@ -1,13 +1,36 @@
-/* Custom Properties (Diseño Claro y Minimalista Apple-style) */
+/* Custom Properties (Diseño Adaptable Claro / Oscuro Apple-style) */
 :root {
     --bg-main: #F5F5F7;          /* Fondo principal (Blanco Apple) */
     --bg-surface: #CFCFCF;       /* Fondo de tarjetas (Color Terciario) */
+    --bg-placeholder: #E8E8E8;   /* Fondo para placeholders */
     --text-primary: #1D1D1F;     /* Texto principal (Gris oscuro casi negro) */
     --text-secondary: #555557;   /* Texto secundario para contraste */
-    --accent-color: #B9C4B7;     /* Detalles y destacados (Verde) */
+    --accent-color: #B9C4B7;     /* Detalles y destacados (Verde pastel) */
+    --accent-hover: #a8b3a6;     /* Hover del botón */
     --accent-glow: rgba(185, 196, 183, 0.4); /* Resplandor del botón */
     --border-color: #CFCFCF;     /* Bordes y separadores (Color Terciario) */
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --nav-bg: rgba(245, 245, 247, 0.85);
+    --footer-bg: #484F48;
+    --footer-text: #F5F5F7;
     --transition-speed: 0.3s;
+}
+
+/* Variables para Modo Oscuro */
+[data-theme="dark"] {
+    --bg-main: #121413;          /* Fondo oscuro elegante */
+    --bg-surface: #1C201C;       /* Fondo de tarjetas oscuro */
+    --bg-placeholder: #252A25;   /* Fondo para placeholders oscuro */
+    --text-primary: #F5F5F7;     /* Texto principal claro */
+    --text-secondary: #A0A5A0;   /* Texto secundario suave */
+    --accent-color: #7E9982;     /* Verde acento para modo oscuro */
+    --accent-hover: #93AF97;     /* Hover en modo oscuro */
+    --accent-glow: rgba(126, 153, 130, 0.3);
+    --border-color: #2D332D;     /* Bordes oscuros */
+    --card-shadow: rgba(0, 0, 0, 0.5);
+    --nav-bg: rgba(18, 20, 19, 0.85);
+    --footer-bg: #0A0C0A;
+    --footer-text: #E5E5E5;
 }
 
 /* Reset y Estilos Base */
@@ -27,6 +50,7 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
 }
 
 .container {
@@ -57,6 +81,85 @@ h1, h2, h3 {
     -webkit-text-fill-color: transparent;
 }
 
+/* --- Floating Controls (Esquina Superior Derecha) --- */
+.floating-controls {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--nav-bg);
+    padding: 6px 12px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 4px 20px var(--card-shadow);
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.control-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all var(--transition-speed) ease;
+}
+
+.control-btn:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    background: var(--bg-surface);
+    padding: 3px 6px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 2px 7px;
+    border-radius: 12px;
+    transition: all var(--transition-speed) ease;
+}
+
+.lang-btn.active {
+    color: var(--text-primary);
+    background-color: var(--accent-color);
+}
+
+.lang-btn:hover:not(.active) {
+    color: var(--text-primary);
+}
+
+.lang-divider {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
 /* --- Hero Section --- */
 .hero-section {
     min-height: 100vh;
@@ -81,7 +184,7 @@ h1, h2, h3 {
     max-width: 600px;
     max-height: 600px;
     background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-    opacity: 0.2;
+    opacity: 0.25;
     z-index: -1;
     pointer-events: none;
 }
@@ -97,6 +200,7 @@ h1, h2, h3 {
     color: var(--accent-color);
     margin-bottom: 1.5rem;
     font-weight: 600;
+    transition: color var(--transition-speed) ease;
 }
 
 .hero-intro {
@@ -105,6 +209,7 @@ h1, h2, h3 {
     max-width: 650px;
     margin: 0 auto 2.5rem auto;
     font-weight: 300;
+    transition: color var(--transition-speed) ease;
 }
 
 .hero-buttons {
@@ -132,8 +237,8 @@ h1, h2, h3 {
 }
 
 .cta-button:hover {
-    background-color: #a8b3a6; 
-    border-color: #a8b3a6;
+    background-color: var(--accent-hover); 
+    border-color: var(--accent-hover);
     transform: translateY(-2px);
     box-shadow: 0 6px 25px var(--accent-glow);
 }
@@ -166,7 +271,7 @@ h1, h2, h3 {
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--border-color);
-    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease, background-color var(--transition-speed) ease;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -174,7 +279,7 @@ h1, h2, h3 {
 
 .project-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); /* Sombra difusa suave para tema claro */
+    box-shadow: 0 15px 35px var(--card-shadow);
     border-color: var(--accent-color);
 }
 
@@ -183,7 +288,7 @@ h1, h2, h3 {
     width: 100%;
     background-color: #000;
     position: relative;
-    overflow: hidden; /* Necesario para el efecto de escala interior */
+    overflow: hidden;
 }
 
 /* Clases de proporción específicas (Aspect Ratio) */
@@ -203,27 +308,19 @@ h1, h2, h3 {
     height: 100%;
     border: none;
     transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s ease;
-    filter: brightness(0.85); /* Ligeramente oscuro por defecto */
+    filter: brightness(0.85);
 }
 
 /* Efecto hover visual en los videos (Escala y brillo) */
 .project-card:hover .iframe-container iframe {
-    transform: scale(1.05); /* Zoom suave al hacer hover */
-    filter: brightness(1.1); /* Resalta el video */
-}
-
-/* Contenedor de comparación (dos iframes paralelos) */
-.comparison-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px; /* Separación sutil entre videos */
-    background-color: #000;
+    transform: scale(1.05);
+    filter: brightness(1.1);
 }
 
 /* Contenedor del video (Placeholder Próximamente) */
 .video-placeholder {
     width: 100%;
-    background-color: #E8E8E8; /* Fondo más claro para los placeholders */
+    background-color: var(--bg-placeholder);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -233,6 +330,7 @@ h1, h2, h3 {
     text-transform: uppercase;
     position: relative;
     overflow: hidden;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
 }
 
 .video-placeholder span {
@@ -248,7 +346,7 @@ h1, h2, h3 {
 
 .placeholder-card {
     opacity: 0.6;
-    cursor: default; /* Removemos pointer-events para permitir hover en las tarjetas futuras si se desea */
+    cursor: default;
 }
 
 /* Etiquetas de categoría */
@@ -256,12 +354,13 @@ h1, h2, h3 {
     display: inline-block;
     margin-top: 0.75rem;
     padding: 0.25rem 0.75rem;
-    background-color: rgba(185, 196, 183, 0.3); /* Verde con opacidad */
-    color: var(--text-primary); /* Texto oscuro para legibilidad */
+    background-color: var(--accent-glow);
+    color: var(--text-primary);
     border-radius: 50px;
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.02em;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
 }
 
 .project-info {
@@ -272,27 +371,29 @@ h1, h2, h3 {
     font-size: 1.25rem;
     margin-bottom: 0.5rem;
     color: var(--text-primary);
+    transition: color var(--transition-speed) ease;
 }
 
 .project-info p {
     color: var(--text-secondary);
     font-size: 0.95rem;
+    transition: color var(--transition-speed) ease;
 }
 
 /* --- Sección de Contacto (Footer) --- */
 .contact-section {
     padding: 6rem 0 3rem 0;
-    background-color: #484F48; /* Color oscuro solicitado */
-    color: var(--bg-main);
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
     text-align: center;
-    border-top: none; /* Quitamos el borde para que el color sólido resalte limpio */
+    border-top: none;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
 }
 
-/* Forzamos el título a blanco para que sea visible sobre fondo oscuro */
 .contact-section .section-title {
     background: none;
-    -webkit-text-fill-color: var(--bg-main);
-    color: var(--bg-main);
+    -webkit-text-fill-color: var(--footer-text);
+    color: var(--footer-text);
 }
 
 .contact-links {
@@ -318,20 +419,21 @@ h1, h2, h3 {
 }
 
 .social-icon {
-    font-size: 1.5rem; /* Tamaño optimizado para iconos */
-    color: var(--accent-color); /* Color verde secundario para que resalten */
+    font-size: 1.5rem;
+    color: var(--accent-color);
     transition: color var(--transition-speed) ease, transform var(--transition-speed) ease;
 }
 
 .social-icon:hover {
-    color: var(--bg-main); /* Cambia a blanco al pasar el cursor */
-    transform: translateY(-4px); /* Animación un poco más pronunciada */
+    color: var(--footer-text);
+    transform: translateY(-4px);
 }
 
 .copyright {
-    color: var(--bg-main);
+    color: var(--footer-text);
     font-size: 0.85rem;
     opacity: 0.7;
+    transition: color var(--transition-speed) ease;
 }
 
 /* --- Ajustes Responsivos --- */
@@ -345,6 +447,6 @@ h1, h2, h3 {
     }
     
     .hero-section {
-        padding: 6rem 0;
+        padding: 4rem 0;
     }
 }
