@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
             card2Category: "Postproducción / Edición Intermedia",
             card3Title: "Proceso de Edición / Timeline",
             card3Category: "Edición de Formato Corto / Retención / Diseño de Sonido",
+            card4Title: "Reel de Edición / Motion Graphics",
+            card4Category: "Edición Dinámica / Motion Design",
             placeholder: "Próximamente",
             contactTitle: "Hablemos de tu próximo proyecto",
             copyright: "© 2026 J35U5 | Editor de Video. Todos los derechos reservados."
@@ -35,6 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
             card2Category: "Post-Production / Intermediate Editing",
             card3Title: "Editing Process / Timeline",
             card3Category: "Short-Form Editing / Retention / Sound Design",
+            card4Title: "Editing Reel / Motion Graphics",
+            card4Category: "Dynamic Editing / Motion Design",
             placeholder: "Coming Soon",
             contactTitle: "Let's talk about your next project",
             copyright: "© 2026 J35U5 | Video Editor. All rights reserved."
