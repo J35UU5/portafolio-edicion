@@ -259,19 +259,16 @@ h1, h2, h3 {
     padding: 6rem 0;
 }
 
-/* CSS Grid para los videos (4 verticales + 2 horizontales) */
+/* CSS Grid para los videos (4 verticales) */
 .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    justify-content: center;
     gap: 2rem;
 }
 
 .project-card.card-vertical {
     grid-column: span 1;
-}
-
-.project-card.card-horizontal {
-    grid-column: span 2;
 }
 
 .project-card {
@@ -454,10 +451,6 @@ h1, h2, h3 {
     .project-card.card-vertical {
         grid-column: span 1;
     }
-    
-    .project-card.card-horizontal {
-        grid-column: span 2;
-    }
 }
 
 @media (max-width: 600px) {
@@ -470,8 +463,7 @@ h1, h2, h3 {
         gap: 1.5rem;
     }
     
-    .project-card.card-vertical,
-    .project-card.card-horizontal {
+    .project-card.card-vertical {
         grid-column: span 1;
     }
     

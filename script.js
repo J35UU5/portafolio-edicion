@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navContact: "Contacto",
             heroTitle: "J35U5",
             heroSubtitle: "Editor de Video / Postproductor",
-            heroIntro: "Transformando ideas en narrativas visuales impactantes. Especializado en edición creativa, retención y motion graphics para destacar cada historia.",
+            heroIntro: "Premiere Pro · After Effects · Podcasts multicámara · Reels/Shorts de alta retención",
             btnViewProjects: "Ver Proyectos",
             btnContact: "Contáctame",
             sectionTitle: "Proyectos Destacados",
@@ -18,7 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
             card3Category: "Edición de Formato Corto / Retención / Diseño de Sonido",
             card4Title: "Reel de Edición / Motion Graphics",
             card4Category: "Edición Dinámica / Motion Design",
-            placeholder: "Próximamente",
             contactTitle: "Hablemos de tu próximo proyecto",
             copyright: "© 2026 J35U5 | Editor de Video. Todos los derechos reservados."
         },
@@ -27,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navContact: "Contact",
             heroTitle: "J35U5",
             heroSubtitle: "Video Editor / Post Producer",
-            heroIntro: "Transforming ideas into impactful visual narratives. Specialized in creative editing, audience retention, and motion graphics to make every story stand out.",
+            heroIntro: "Premiere Pro · After Effects · Multicam podcasts · High-retention Reels/Shorts",
             btnViewProjects: "View Projects",
             btnContact: "Contact Me",
             sectionTitle: "Featured Projects",
@@ -39,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
             card3Category: "Short-Form Editing / Retention / Sound Design",
             card4Title: "Editing Reel / Motion Graphics",
             card4Category: "Dynamic Editing / Motion Design",
-            placeholder: "Coming Soon",
             contactTitle: "Let's talk about your next project",
             copyright: "© 2026 J35U5 | Video Editor. All rights reserved."
         }
